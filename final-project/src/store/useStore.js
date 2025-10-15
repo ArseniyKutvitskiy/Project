@@ -78,7 +78,7 @@ const useStore = create((set, get) => ({
   },
 
   login: (username, password) => {
-    if (username === "admin" && password === "1234") {
+    if (username === "sigma" && password === "1488") {
       const user = { name: "Admin" };
       localStorage.setItem("user", JSON.stringify(user));
       set({ user });

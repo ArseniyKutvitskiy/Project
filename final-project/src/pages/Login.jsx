@@ -20,8 +20,8 @@ export default function Login() {
     <div className="max-w-md mx-auto card-glow p-6">
       <h2 className="text-2xl font-semibold mb-4 text-amber-300">Авторизация</h2>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <input value={username} onChange={(e)=>setUsername(e.target.value)} placeholder="Логин: admin" className="px-4 py-2 rounded-lg bg-[#0b1220] border border-white/10" />
-        <input type="password" value={password} onChange={(e)=>setPassword(e.target.value)} placeholder="Пароль: 1234" className="px-4 py-2 rounded-lg bg-[#0b1220] border border-white/10" />
+        <input value={username} onChange={(e)=>setUsername(e.target.value)} placeholder="Логин: sigma" className="px-4 py-2 rounded-lg bg-[#0b1220] border border-white/10" />
+        <input type="password" value={password} onChange={(e)=>setPassword(e.target.value)} placeholder="Пароль: 1488" className="px-4 py-2 rounded-lg bg-[#0b1220] border border-white/10" />
         {error && <div className="text-red-400 text-sm">{error}</div>}
         <button type="submit" className="px-4 py-2 btn-gold rounded-lg font-medium">Войти</button>
       </form>
