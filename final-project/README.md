@@ -1,16 +1,34 @@
-# React + Vite
+# MyShop — Интернет-магазин на React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Учебный проект — современный одностраничный интернет-магазин (SPA) на React, выполненный с использованием Vite, Tailwind CSS и Zustand. Проект демонстрирует владение компонентами React, хуками, маршрутизацией, работой с API, управлением состояния и адаптивной версткой.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Технологии
+- React
+- Vite
+- React Router
+- Zustand
+- Axios
+- Tailwind CSS
+- LocalStorage (локальное сохранение корзины)
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Функционал
+- Главная страница с описанием и навигацией  
+- Каталог: загрузка товаров с публичного API (FakeStoreAPI), поиск и фильтрация по категориям  
+- Детальная страница товара с возможностью добавить в корзину  
+- CRUD: добавление нового товара, редактирование, удаление (локально в Zustand)  
+- Корзина: добавление товара, изменение количества, удаление, очистка, подсчёт общей суммы  
+- Локальное сохранение корзины через `localStorage` (сохранение между перезагрузками)  
+- Полная адаптивность (mobile → tablet → desktop)  
+- Современный тёмный минимализм с тёплыми золотистыми акцентами
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Установка и запуск локально
+1. Клонировать репозиторий или распаковать папку проекта:
+```bash
+git clone <repo-url> myshop
+cd myshop
