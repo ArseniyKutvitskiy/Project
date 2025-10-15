@@ -32,3 +32,5 @@
 ```bash
 git clone <repo-url> myshop
 cd myshop
+npm install
+npm run dev

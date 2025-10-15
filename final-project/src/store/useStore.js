@@ -11,6 +11,8 @@ const useStore = create((set, get) => ({
   query: "",
   category: "all",
   cart: JSON.parse(localStorage.getItem("cart") || "[]"),
+  user: JSON.parse(localStorage.getItem("user") || "null"),
+  theme: localStorage.getItem("theme") || "dark",
 
   fetchProducts: async () => {
     set({ loading: true, error: null });
@@ -26,21 +28,19 @@ const useStore = create((set, get) => ({
 
   getProductById: (id) => get().products.find((p) => Number(p.id) === Number(id)),
 
-  addProduct: (product) => {
+  addProduct: (p) => {
     const id = Date.now();
-    const newProduct = { ...product, id, image: product.image || "https://via.placeholder.com/200x200" };
-    set((state) => ({ products: [newProduct, ...state.products] }));
+    const newProduct = { ...p, id, image: p.image || "https://via.placeholder.com/200" };
+    set((s) => ({ products: [newProduct, ...s.products] }));
   },
 
-  editProduct: (id, updates) => {
-    set((state) => ({
-      products: state.products.map((p) => (Number(p.id) === Number(id) ? { ...p, ...updates } : p)),
-    }));
-  },
+  editProduct: (id, u) =>
+    set((s) => ({
+      products: s.products.map((p) => (p.id === id ? { ...p, ...u } : p)),
+    })),
 
-  deleteProduct: (id) => {
-    set((state) => ({ products: state.products.filter((p) => Number(p.id) !== Number(id)) }));
-  },
+  deleteProduct: (id) =>
+    set((s) => ({ products: s.products.filter((p) => p.id !== id) })),
 
   setQuery: (q) => set({ query: q }),
   setCategory: (c) => set({ category: c }),
@@ -49,39 +49,48 @@ const useStore = create((set, get) => ({
     localStorage.setItem("cart", JSON.stringify(cart));
     set({ cart });
   },
-
-  addToCart: (product) => {
+  addToCart: (p) => {
     const cart = get().cart;
-    const existing = cart.find((item) => item.id === product.id);
-    let updated;
-    if (existing) {
-      updated = cart.map((item) =>
-        item.id === product.id ? { ...item, qty: item.qty + 1 } : item
-      );
-    } else {
-      updated = [...cart, { ...product, qty: 1 }];
-    }
+    const ex = cart.find((i) => i.id === p.id);
+    const updated = ex
+      ? cart.map((i) => (i.id === p.id ? { ...i, qty: i.qty + 1 } : i))
+      : [...cart, { ...p, qty: 1 }];
     get().saveCart(updated);
   },
-
   removeFromCart: (id) => {
     const updated = get().cart.filter((i) => i.id !== id);
     get().saveCart(updated);
   },
-
-  changeQty: (id, qty) => {
-    const updated = get().cart.map((i) =>
-      i.id === id ? { ...i, qty: Math.max(1, qty) } : i
-    );
+  changeQty: (id, q) => {
+    const updated = get().cart.map((i) => (i.id === id ? { ...i, qty: Math.max(1, q) } : i));
     get().saveCart(updated);
   },
+  clearCart: () => get().saveCart([]),
 
-  clearCart: () => {
-    get().saveCart([]);
+  totalPrice: () => get().cart.reduce((s, i) => s + i.price * i.qty, 0),
+  totalCount: () => get().cart.reduce((s, i) => s + i.qty, 0),
+
+  toggleTheme: () => {
+    const next = get().theme === "dark" ? "light" : "dark";
+    localStorage.setItem("theme", next);
+    document.documentElement.classList.toggle("dark", next === "dark");
+    set({ theme: next });
   },
 
-  totalPrice: () => get().cart.reduce((sum, i) => sum + i.price * i.qty, 0),
-  totalCount: () => get().cart.reduce((sum, i) => sum + i.qty, 0),
+  login: (username, password) => {
+    if (username === "admin" && password === "1234") {
+      const user = { name: "Admin" };
+      localStorage.setItem("user", JSON.stringify(user));
+      set({ user });
+      return true;
+    }
+    return false;
+  },
+
+  logout: () => {
+    localStorage.removeItem("user");
+    set({ user: null });
+  },
 }));
 
 export default useStore;
