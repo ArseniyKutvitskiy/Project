@@ -14,7 +14,7 @@ export default function Home() {
         <div className="mt-10 grid grid-cols-2 gap-4 max-w-sm">
           <div className="p-4 rounded-lg" style={{background:'linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))'}}>
             <h4 className="text-amber-300 font-semibold">Профессионально</h4>
-            <p className="text-gray-400 text-sm mt-2">Акуратная верстка и плавные взаимодействия.</p>
+            <p className="text-gray-400 text-sm mt-2">Аккуратная верстка и плавные взаимодействия.</p>
           </div>
           <div className="p-4 rounded-lg" style={{background:'linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))'}}>
             <h4 className="text-amber-300 font-semibold">Удобно</h4>
